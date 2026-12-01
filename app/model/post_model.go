@@ -186,7 +186,19 @@ func (p Post) resizeImages() error {
 		imgFileName = strings.ToLower(imgFileName)
 		srcPath := filepath.Join(imgSrcDir, file.Name())
 		destPath := filepath.Join(imgDir, imgFileName)
-		cmd := exec.Command("magick", srcPath, "-resize", imageResizeSize, destPath)
+		args := []string{srcPath}
+		if ext == ".heic" {
+			portrait, err := isPortrait(srcPath)
+			if err != nil {
+				return fmt.Errorf("error getting image size: %v", err)
+			}
+			if portrait {
+				// Rotate 90 degrees counter-clockwise (to the left)
+				args = append(args, "-rotate", "-90")
+			}
+		}
+		args = append(args, "-resize", imageResizeSize, destPath)
+		cmd := exec.Command("magick", args...)
 		err := cmd.Run()
 		if err != nil {
 			return fmt.Errorf("error resizing image: %v", err)
@@ -206,6 +218,19 @@ func (p Post) resizeImages() error {
 	}
 
 	return nil
+}
+
+// isPortrait reports whether the image is taller than it is wide.
+func isPortrait(path string) (bool, error) {
+	out, err := exec.Command("magick", "identify", "-format", "%w %h", path+"[0]").Output()
+	if err != nil {
+		return false, err
+	}
+	var w, h int
+	if _, err := fmt.Sscanf(strings.TrimSpace(string(out)), "%d %d", &w, &h); err != nil {
+		return false, err
+	}
+	return h > w, nil
 }
 
 func (p Post) writeImageNamesToIndex(imgFileNames []string) error {
