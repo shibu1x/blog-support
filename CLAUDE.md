@@ -37,7 +37,7 @@ The entire business logic lives in a single model file with the following workfl
 2. `CreatePost()` - Orchestrates:
    - `createDirectory()` - Creates post dir with `img/` and `img_src/` subdirectories
    - `createIndexFile()` - Generates index.md with frontmatter (title, slug, date, image, categories, tags)
-   - `resizeImages()` - Processes images from `img_src/` using ImageMagick (resize to 1024x1024, convert HEIC/WEBP/AVIF to JPG, rename IMG_* files to i*, append image references to index.md)
+   - `resizeImages()` - Processes images from `img_src/` using ImageMagick (resize to 1000x1000, convert HEIC/WEBP/AVIF to JPG, rename IMG_* files to i*, append image references to index.md)
 
 **Publishing Posts:**
 1. `PublishYearPosts()` - Entry point for batch publishing
@@ -116,7 +116,7 @@ After publishing, only index.md remains with remote image references.
 ### Image Processing Pipeline
 - Uses ImageMagick (magick command) for resizing - must be installed in container
 - Supported input formats: HEIC, WEBP, AVIF, JPG, JPEG, PNG
-- Output: JPG (1024x1024) except PNG stays as PNG
+- Output: JPG (1000x1000) except PNG stays as PNG
 - Filename transformation: `IMG_1234.heic` → `i1234.jpg`
 - Cover images (cover.jpg or cover.png) are preserved during cleanup
 

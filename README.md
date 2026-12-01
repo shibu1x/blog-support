@@ -5,7 +5,7 @@ A Go-based CLI tool for managing Hugo blog posts. Automates post creation, image
 ## Features
 
 - Automated post creation with date-based directory structure
-- Image resizing (1024x1024) and format conversion (HEIC/WEBP/AVIF → JPG)
+- Image resizing (1000x1000) and format conversion (HEIC/WEBP/AVIF → JPG)
 - S3 image upload with automatic URL replacement in markdown
 - Multiple posts per day support
 - Batch publishing for all posts in a year

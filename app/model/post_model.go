@@ -16,7 +16,7 @@ import (
 )
 
 const (
-	imageResizeSize = "1024x1024"
+	imageResizeSize = "1000x1000"
 	imgDirName      = "img"
 	imgSrcDirName   = "img_src"
 	indexFileName   = "index.md"
